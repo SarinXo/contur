@@ -8,12 +8,11 @@ public class Ram {
 
     private final int capacity;
     private final int[] memory;
-    private final Instruction[] instructions;
+    private Instruction[] instructions;
 
     public Ram(int capacity) {
         this.capacity = capacity;
         this.memory = new int[capacity];
-        this.instructions = new Instruction[capacity];
     }
 
     public void write(int address, int value) {
@@ -29,6 +28,10 @@ public class Ram {
     public void writeInstruction(int address, Instruction instruction) {
         validateAddress(address);
         instructions[address] = instruction;
+    }
+    
+    public void setInstruction(Instruction[] instructions) {
+        this.instructions = instructions;
     }
 
     public Instruction fetch(int address) {

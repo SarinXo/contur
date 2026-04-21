@@ -3,6 +3,7 @@ package sarinxo.edu.contur.core.os;
 import lombok.RequiredArgsConstructor;
 import sarinxo.edu.contur.core.cpu.Cpu;
 import sarinxo.edu.contur.core.cpu.Registers;
+import sarinxo.edu.contur.core.memory.Ram;
 
 import java.util.Arrays;
 import java.util.HashMap;
@@ -17,6 +18,7 @@ public class Dispatcher {
 
     private final Scheduler scheduler;
     private final ExecutionEngine engine;
+    private final Ram ram;
     private final Cpu cpu;
 
     private final Map<Integer, Pcb> processes = new HashMap<>();
@@ -62,6 +64,7 @@ public class Dispatcher {
 
     private void load(Pcb pcb) {
         copy(pcb.getRegisters(), cpu.getRegisters());
+        ram.setInstruction(pcb.getInstructions());
     }
 
     private void unload(Pcb pcb) {

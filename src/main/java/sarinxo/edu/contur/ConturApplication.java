@@ -21,35 +21,18 @@ public class ConturApplication {
         Ram ram = new Ram(1024);
         Cpu cpu = new Cpu(ram);
         Scheduler scheduler = new Scheduler();
-        Kernel kernel = setUp(cpu, scheduler);
+        Kernel kernel = setUp(cpu, scheduler, ram);
 
         int quantum = 2;
-
-        Assembler assembler = new Assembler();
-
-        // ===== PROGRAM 1 =====
-        String[] code1 = {
-                "MOV R0 1",
-                "MOV R1 5",
-
-                "INT 0",        // печать R0
-                "ADD R0 R1",    // R0 += 5
-                "CMP R0 R1",    // сравнение (просто для примера)
-                "JNZ 2",        // прыжок на INT 0
-
-                "EXIT"
-        };
-
-        assembler.compile(code1);
 
         while (scheduler.hasProcess()) {
             kernel.tick(quantum);
         }
     }
 
-    private static Kernel setUp(Cpu cpu, Scheduler scheduler) {
+    private static Kernel setUp(Cpu cpu, Scheduler scheduler, Ram ram) {
         ExecutionEngine engine = new ExecutionEngine(cpu);
-        Dispatcher dispatcher = new Dispatcher(scheduler, engine, cpu);
+        Dispatcher dispatcher = new Dispatcher(scheduler, engine, ram, cpu);
         Kernel kernel = new Kernel(dispatcher);
 
         Instruction[] program1 = new Instruction[] {
